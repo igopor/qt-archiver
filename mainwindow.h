@@ -40,6 +40,10 @@ private slots:
     void onInvertSelection();
     void onCopy();
     void onOpen();
+    // ---- 阶段 4 ----
+    void onAddArchive();    // 对应 actNewArchive
+    void onExtract();       // 对应 actExtract
+    void onTest();
 
 private:
     void createActions();
@@ -51,6 +55,7 @@ private:
     void updateActionEnableState();
     void openIndex(const QModelIndex &index);
     QString formatSize(qint64 bytes) const;   //阶段3
+    QStringList selectedFilePaths() const;  //阶段4 取当前所有选中项绝对路径
 
     // 阶段 2 新增：统一的目录切换入口
     void changeDirectory(const QString &newPath, bool recordHistory = true);

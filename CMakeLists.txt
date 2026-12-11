@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 
-project(qt-archiver VERSION 0.1 LANGUAGES CXX)
+project(qt-archiver VERSION 0.1 LANGUAGES C CXX)
 
 set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTOMOC ON)
@@ -22,6 +22,11 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
     qt_add_executable(qt-archiver
         MANUAL_FINALIZATION
         ${PROJECT_SOURCES}
+        archive_utils.h
+        archive_utils.h
+        archive_utils.h
+        archive_utils.h
+        archive_utils.cpp
     )
 # Define target properties for Android with Qt 6 as:
 #    set_property(TARGET qt-archiver APPEND PROPERTY QT_ANDROID_PACKAGE_SOURCE_DIR
@@ -67,3 +72,13 @@ install(TARGETS qt-archiver
 if(QT_VERSION_MAJOR EQUAL 6)
     qt_finalize_executable(qt-archiver)
 endif()
+
+# ---- 阶段 4：miniz ----
+target_sources(qt-archiver PRIVATE
+    third_party/miniz/miniz.c
+)
+
+target_include_directories(qt-archiver PRIVATE
+    third_party/miniz
+    ${CMAKE_CURRENT_SOURCE_DIR}      # 让 #include "archive_utils.h" 能找到
+)
